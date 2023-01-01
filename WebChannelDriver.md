@@ -2,14 +2,15 @@
 
 Terms Explanation:
 - channel: the unique name by which between main and renderer communicates
-- category: webContents category which is specified by webContents$, one category contains serval webContents
+- category: webContents category which is specified by webContents$, one category may contain serval webContents
 
 ### Source
 - rendererSource:
-  - select(channel: string, category?: string) -> msg$
+  - select(channel: string) -> msg$
   ```
   {
     sender: WebContents
+    category?: string
     payload: Serializable
   }
   ```
@@ -18,7 +19,8 @@ Terms Explanation:
 - mainSink$:
   ```
   {
-    webContentsId: number
+    webContentsId?: number
+    category?: string
     channel: string
     data: Serializable
   }
@@ -28,6 +30,5 @@ Terms Explanation:
   {
     webContentsId: number
     category: string
-    type: Create | Destroy
   }
   ```
